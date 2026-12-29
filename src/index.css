@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme {
+  --color-roast-void: #120805;
+  --color-roast-black: #1B0E08;
+  --color-french-roast: #24130B;
+  --color-espresso: #3C2214;
+  --color-espresso-mid: #4B2B1A;
+  --color-coffee: #6F4E37;
+  --color-caramel: #9C6239;
+  --color-amber-crema: #C98A54;
+  --color-crema-gold: #D9B98C;
+  --color-crema-soft: #E8D9C5;
+  --color-oat: #F6EFE5;
+  --color-oat-light: #FBF7F1;
+
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-brand: "Great Vibes", "Caveat", cursive;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Caveat", "Bradley Hand", cursive;
+}
+
+:root {
+  --page-bg: #120805;
+  --ink: #F6EFE5;
+  --sub: #CBB397;
+  --espresso: #3C2214;
+  --coffee: #6F4E37;
+  --crema: #D9B98C;
+  --amber: #C98A54;
+  --hairline: rgba(217, 185, 140, 0.16);
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--page-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Slow Ken Burns drift on real macro espresso crema texture backdrop */
+@keyframes cremaKenBurns {
+  0% {
+    transform: scale(1.04) translate3d(-1.5%, -1%, 0);
+  }
+  50% {
+    transform: scale(1.14) translate3d(1.5%, 1.2%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+.crema-backdrop {
+  background-image: url("/src/assets/images/coffee_espresso_crema_texture_1798532065106.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: sepia(0.24) saturate(1.15) contrast(1.18) brightness(0.62);
+  animation: cremaKenBurns 36s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Dramatic chiaroscuro spotlight + deep edge vignette */
+.cinema-vignette {
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 68% 54% at 50% 56%, rgba(201, 138, 84, 0.16) 0%, rgba(36, 19, 11, 0.34) 48%, rgba(12, 5, 3, 0.92) 86%, rgba(10, 4, 2, 0.97) 100%),
+    linear-gradient(180deg, rgba(14, 6, 3, 0.82) 0%, rgba(14, 6, 3, 0.18) 38%, rgba(14, 6, 3, 0.15) 68%, rgba(14, 6, 3, 0.88) 100%);
+}
+
+/* Subtle diagonal golden-hour window ray cutting across the espresso stage */
+.cinema-light-beam {
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    transparent 16%,
+    rgba(217, 185, 140, 0.08) 34%,
+    rgba(201, 138, 84, 0.13) 42%,
+    rgba(217, 185, 140, 0.05) 52%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+}
+
+/* Fine 35mm analog film grain texture */
+.film-grain {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.65'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+}
+
+/* Hand-drawn margin stroke draw-in */
+@keyframes doodleDraw {
+  from {
+    stroke-dashoffset: 280;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.doodle-path {
+  stroke-dasharray: 280;
+  stroke-dashoffset: 0;
+}
+
+/* Cinema blur-to-sharp entrance */
+@keyframes cinemaReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+.animate-cinema-in {
+  animation: cinemaReveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-doodle {
+  animation: doodleDraw 1.2s cubic-bezier(0.6, 0, 0.3, 1) 0.7s backwards;
+}
+
+/* Warm amber halo behind primary dashed CTA */
+.cta-glow {
+  box-shadow:
+    0 18px 42px -12px rgba(201, 138, 84, 0.42),
+    0 0 0 1px rgba(217, 185, 140, 0.38) inset;
+}
+
+.cta-glow:hover {
+  box-shadow:
+    0 22px 50px -10px rgba(217, 160, 102, 0.56),
+    0 0 0 1px rgba(246, 239, 229, 0.55) inset;
+}
+
+/* Bespoke crema-gold metallic lettering for brand wordmark & hero script accent */
+.brand-wordmark {
+  font-family: var(--font-brand);
+  background: linear-gradient(120deg, #fbf7f1 0%, #ebd2ab 48%, #c98a54 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 2px 12px rgba(201, 138, 84, 0.3));
+}
+
+.heading-gold-script {
+  font-family: var(--font-brand);
+  background: linear-gradient(110deg, #fbf7f1 0%, #ebd2ab 42%, #c98a54 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(10, 4, 2, 0.72));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crema-backdrop,
+  .animate-cinema-in,
+  .animate-doodle {
+    animation: none !important;
+  }
+  .doodle-path {
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* Clean custom scrollbars inside dark roast drawers */
+.cafe-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.cafe-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cafe-scroll::-webkit-scrollbar-thumb {
+  background: rgba(217, 185, 140, 0.25);
+  border-radius: 999px;
+}
+.cafe-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 185, 140, 0.48);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

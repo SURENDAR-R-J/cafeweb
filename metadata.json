@@ -1,0 +1,6 @@
+{
+  "name": "Secret Confections",
+  "description": "Artisan cafe, specialty coffee, Belgian waffles, and handcrafted confections in Peelamedu, Coimbatore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
